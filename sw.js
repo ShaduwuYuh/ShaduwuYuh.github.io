@@ -2,11 +2,11 @@
 // It answers only for the hub's own files. Each app under the hub (lyric-prompter/, ...) has its own worker and its own cache,
 // so this one never deletes a cache that is not a studio- one.
 // Bump VERSION when the file list changes.
-const VERSION = 'studio-v1';
+const VERSION = 'studio-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'assets/ksg.png', 'assets/eye.png', 'assets/burst.png',
   'assets/fonts/KSG2-Bold.ttf', 'assets/fonts/KSG2-ColorBold.ttf',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
-  'lyric-prompter/icons/icon-192.png'];   // app icons shown on the hub
+  'lyric-prompter/icons/icon-192.png', 'assets/apps/vision-mixer.png'];   // app icons shown on the hub
 const OWN = new Set(FILES.map(f => new URL(f, location).pathname));
 
 self.addEventListener('install', e => {
