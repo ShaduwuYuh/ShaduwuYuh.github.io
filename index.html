@@ -78,6 +78,10 @@ a.app:hover .chev{transform:translateX(3px)}
 .chip{align-self:flex-start;margin-top:6px;padding:3px 10px;border-radius:999px;border:1px solid #3a3f47;
   color:var(--dim);font:600 12px/1.4 var(--sys);letter-spacing:.06em;text-transform:uppercase;font-style:normal}
 
+.more{margin:16px 4px 0;font-size:14px}
+.more[hidden]{display:none}
+.more a{color:var(--dim);text-decoration:none}
+.more a:hover{color:var(--ink)}
 footer{padding:8px max(16px,var(--sar)) calc(20px + var(--sab)) max(16px,var(--sal));text-align:center;color:var(--faint);font-size:14px}
 footer[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.app,.chev{transition:none}}
@@ -106,14 +110,16 @@ footer[hidden]{display:none}
       </a>
     </li>
     <li>
-      <!-- Until the Mac app exists, this opens the studio test plan (private repo: only the owner, signed in to GitHub, can see it). -->
-      <a class="app dev" href="https://github.com/ShaduwuYuh/vision-mixer/blob/main/docs/02-studio-test-plan.md" target="_blank" rel="noopener">
+      <!-- Vision Mixer is a Mac app. On a Mac this tile opens it through its visionmixer:// link (for now that's
+           Studio Check, its hardware check). Elsewhere it opens the studio test plan (private repo: owner only). -->
+      <a class="app dev" id="vmTile" href="https://github.com/ShaduwuYuh/vision-mixer/blob/main/docs/02-studio-test-plan.md" target="_blank" rel="noopener">
         <img class="ic" src="assets/apps/vision-mixer.png" alt="" width="84" height="84">
-        <span class="tx"><b>Vision Mixer</b><span>Live production control room. For now, opens the studio test plan.</span><em class="chip">In development</em></span>
+        <span class="tx"><b>Vision Mixer</b><span id="vmLine">Live production control room. The app runs on the Mac; here it opens the studio test plan.</span><em class="chip">In development</em></span>
         <svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </li>
   </ul>
+  <p class="more" id="vmPlan" hidden><a href="https://github.com/ShaduwuYuh/vision-mixer/blob/main/docs/02-studio-test-plan.md" target="_blank" rel="noopener">Vision Mixer studio test plan ›</a></p>
 </main>
 
 <footer id="hint" hidden>Tip: in Safari, tap Share, then Add to Home Screen, to keep Studio one tap away.</footer>
@@ -136,6 +142,16 @@ root.classList.toggle('colr', saved === null ? true : saved === '1');
   } catch {}
   root.classList.toggle('colr', ok); localStorage.setItem('studio.colr', ok ? '1' : '0');
 })();
+
+/* On a Mac, the Vision Mixer tile opens the Mac app (it registers visionmixer:// links; the browser asks once).
+   iPadOS Safari also says "Macintosh", but it has a touch screen, so it keeps the test plan. */
+if (/Macintosh/.test(navigator.userAgent) && (navigator.maxTouchPoints || 0) < 2) {
+  const tile = document.getElementById('vmTile');
+  tile.href = 'visionmixer://cameras';
+  tile.removeAttribute('target');
+  document.getElementById('vmLine').textContent = 'Live production control room. Opens on this Mac (Studio Check for now).';
+  document.getElementById('vmPlan').hidden = false;
+}
 
 /* The Add to Home Screen tip shows only in the browser, not once Studio is on the Home Screen. */
 const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
